@@ -51,7 +51,7 @@ const weapons={Pistol:{damage:25,rate:.32,speed:720,spread:.025,mag:12,range:900
 function rand(a,b){return a+Math.random()*(b-a)}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function reset(){
- player={x:0,y:0,r:20,hp:100,maxhp:100,angle:0,speed:230,weapon:'Pistol',ammo:12,reserve:36,fire:0,inv:0,kills:0};
+ player={x:0,y:0,r:25,hp:100,maxhp:100,angle:0,speed:235,weapon:'Pistol',ammo:12,reserve:36,fire:0,inv:0,kills:0,moving:false};
  bullets=[];enemies=[];loot=[];props=[];particles=[];camera={x:0,y:0};t=0;shake=0;
  for(let i=0;i<35;i++)addProp();
  for(let i=0;i<10;i++)spawnEnemy();
@@ -73,11 +73,22 @@ function drawGround(){
 }
 function outlineCircle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle='#292c25';ctx.lineWidth=4;ctx.stroke()}
 function drawPlayer(){let s=worldToScreen(player.x,player.y);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(player.angle);
- ctx.fillStyle='#a86e50';ctx.beginPath();ctx.arc(-7,0,24,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#382a22';ctx.lineWidth=5;ctx.stroke();
- ctx.fillStyle='#c99a62';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#5b4030';ctx.lineWidth=2.5;ctx.stroke();
- // hands
- outlineCircle(12,-16,8,'#b9845b');outlineCircle(12,16,8,'#b9845b');
- let w=weapons[player.weapon];ctx.fillStyle='#343a32';ctx.strokeStyle='#20241f';ctx.lineWidth=3;ctx.beginPath();if(player.weapon==='Pistol')ctx.roundRect(10,-7,31,14,5);else if(player.weapon==='Shotgun')ctx.roundRect(8,-7,46,14,5);else ctx.roundRect(8,-7,50,14,4);ctx.fill();ctx.stroke();ctx.fillStyle=w.color;ctx.fillRect(24,-5,18,10);
+ ctx.fillStyle='#5a4a3a';ctx.strokeStyle='#292820';ctx.lineWidth=3;
+ ctx.beginPath();ctx.roundRect(-18,-16,18,12,5);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.roundRect(-18,4,18,12,5);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#6f7d4d';ctx.strokeStyle='#30372a';ctx.lineWidth=4;
+ ctx.beginPath();ctx.ellipse(-5,0,23,27,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#4d5940';ctx.beginPath();ctx.roundRect(-25,-17,14,34,5);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#718052';ctx.beginPath();ctx.roundRect(-10,-15,22,30,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#c99562';ctx.beginPath();ctx.arc(12,0,11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#513e30';ctx.lineWidth=2.5;ctx.stroke();
+ ctx.fillStyle='#4a392d';ctx.beginPath();ctx.arc(8,-7,9,Math.PI*.7,Math.PI*1.75);ctx.lineTo(18,-8);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#b9a06d';ctx.strokeStyle='#3f4934';ctx.lineWidth=3;
+ ctx.beginPath();ctx.roundRect(1,-27,22,9,4);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.roundRect(1,18,22,9,4);ctx.fill();ctx.stroke();
+ outlineCircle(22,-22,6,'#c99562');outlineCircle(22,22,6,'#c99562');
+ let w=weapons[player.weapon];ctx.fillStyle='#343a32';ctx.strokeStyle='#20241f';ctx.lineWidth=3;
+ ctx.beginPath();if(player.weapon==='Pistol')ctx.roundRect(10,-7,34,14,5);else if(player.weapon==='Shotgun')ctx.roundRect(8,-7,50,14,5);else ctx.roundRect(8,-7,54,14,4);ctx.fill();ctx.stroke();
+ ctx.fillStyle=w.color;ctx.fillRect(player.weapon==='Pistol'?25:22,-5,player.weapon==='Pistol'?15:22,10);
  ctx.restore();
 }
 function drawEnemy(e){let s=worldToScreen(e.x,e.y);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(e.angle);outlineCircle(0,0,e.r,'#c85e53');ctx.fillStyle='#f0b078';ctx.beginPath();ctx.arc(4,0,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#542f28';ctx.lineWidth=2;ctx.stroke();outlineCircle(14,-13,7,'#d88b61');outlineCircle(14,13,7,'#d88b61');ctx.fillStyle='#343a32';ctx.fillRect(12,-5,28,10);ctx.restore();
@@ -99,8 +110,19 @@ function shoot(){let w=weapons[player.weapon];if(player.fire>0||player.ammo<=0)r
 function pickup(l){if(l.type==='medkit'||l.type==='bandage'||l.type==='soda'||l.type==='pills'){player.hp=Math.min(player.maxhp,player.hp+(l.type==='medkit'?35:l.type==='pills'?18:15))}else if(l.type==='ammo'){player.reserve+=30}else if(weapons[l.type]){player.weapon=l.type;player.ammo=weapons[l.type].mag;player.reserve+=Math.ceil(weapons[l.type].mag*1.5)}else if(l.type==='scope'){player.weapon=player.weapon==='Pistol'?'Rifle':player.weapon}loot.splice(loot.indexOf(l),1);updateHUD();}
 function burst(x,y,c,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-150,150),vy:rand(-150,150),life:rand(.2,.55),c})}
 function update(dt){if(!game)return;t+=dt;if(player.fire>0)player.fire-=dt;if(player.inv>0)player.inv-=dt;
- let dx=(mouse.x-W/2),dy=(mouse.y-H/2);if(touchMove.active){dx=touchMove.dx;dy=touchMove.dy}player.angle=Math.atan2(dy,dx);
- let mx=0,my=0;if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(touchMove.active){mx=touchMove.dx/55;my=touchMove.dy/55}let ml=Math.hypot(mx,my)||1;if(ml>1){mx/=ml;my/=ml}player.x+=mx*player.speed*dt;player.y+=my*player.speed*dt;
+ let dx=mouse.x-(W/2),dy=mouse.y-(H/2);
+ if(touchMove.active){dx=touchMove.dx;dy=touchMove.dy}
+ player.angle=Math.atan2(dy,dx);
+ let mx=0,my=0;
+ if(keys.KeyW||keys.ArrowUp)my-=1;
+ if(keys.KeyS||keys.ArrowDown)my+=1;
+ if(keys.KeyA||keys.ArrowLeft)mx-=1;
+ if(keys.KeyD||keys.ArrowRight)mx+=1;
+ if(touchMove.active){mx=touchMove.dx/36;my=touchMove.dy/36}
+ let ml=Math.hypot(mx,my);
+ player.moving=ml>.08;
+ if(ml>1){mx/=ml;my/=ml}
+ if(ml>0){player.x+=mx*player.speed*dt;player.y+=my*player.speed*dt}
  if(mouse.down||touchShoot.shooting)shoot();
  for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(b.life<=0){bullets.splice(i,1);continue}if(b.owner==='player'){for(let j=enemies.length-1;j>=0;j--){let e=enemies[j];if(dist(b,e)<e.r+5){e.hp-=b.damage;e.hit=.12;burst(b.x,b.y,'#efaa78',4);bullets.splice(i,1);if(e.hp<=0){burst(e.x,e.y,'#c85e53',12);player.kills++;enemies.splice(j,1);if(Math.random()<.18)loot.push({x:e.x,y:e.y,type:['medkit','ammo','bandage','Shotgun','Rifle'][Math.floor(Math.random()*5)],r:15,bob:rand(0,6)});if(enemies.length<10&&Math.random()<.55)setTimeout(spawnEnemy,800);updateHUD()}break}}}
  }
