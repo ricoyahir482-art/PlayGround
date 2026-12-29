@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111c1d" />
+  <title>The Shattered Sunstone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="world" aria-label="The Shattered Sunstone game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>ELDORIA <small>FIELD JOURNAL</small></span></div>
+      <div class="region-label"><span class="region-dot"></span><span id="region-name">WHISPERING GLADE</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section id="hud" class="hud hidden">
+      <div class="vitals-card">
+        <div class="hearts" id="hearts"></div>
+        <div class="stamina-row"><span class="stamina-label">STAMINA</span><div class="stamina-track"><i id="stamina-fill"></i></div><span class="stamina-star">✦</span></div>
+        <div class="weapon-note"><span class="mini-sword">⚔</span> HERO'S BLADE <span class="weapon-dot"></span></div>
+      </div>
+      <div class="shard-card"><span class="shard-title">SUNSTONE SHARDS</span><div class="shard-list"><span class="shard-slot" id="shard-courage">◇<small>COURAGE</small></span><span class="shard-slot" id="shard-wisdom">◇<small>WISDOM</small></span><span class="shard-slot" id="shard-power">◇<small>POWER</small></span></div></div>
+    </section>
+    <aside id="quest" class="quest-card hidden"><div class="quest-kicker"><span>✧</span> CURRENT QUEST</div><h2 id="quest-title">A Light in the Dark</h2><p id="quest-text">Find the Elder Guardian in the glade.</p><div class="quest-divider"></div><div class="quest-foot"><span>THE SHATTERED SUNSTONE</span><span id="quest-progress">01 / 04</span></div></aside>
+    <div id="boss-bar" class="boss-bar hidden"><div class="boss-label"><span>☠</span> MALAKOR, THE HOLLOW KING</div><div class="boss-track"><i id="boss-fill"></i></div></div>
+    <div id="target-reticle" class="target-reticle hidden"><span></span></div>
+    <div id="interact-prompt" class="interact-prompt hidden"><kbd>E</kbd><span>INTERACT</span></div>
+    <div id="toast" class="toast hidden"></div>
+    <div id="dialogue" class="dialogue hidden"><div class="dialogue-portrait" id="dialogue-icon">✦</div><div class="dialogue-content"><div class="dialogue-speaker" id="dialogue-speaker">ELDER GUARDIAN</div><p id="dialogue-text"></p><div class="dialogue-continue">PRESS <kbd>E</kbd> TO CONTINUE <span>▸</span></div></div></div>
+    <div id="title-screen" class="screen title-screen"><div class="title-stars"></div><div class="title-content"><div class="sun-emblem"><span>✦</span><i></i></div><div class="overline">AN ELDORIAN LEGEND</div><h1>THE SHATTERED<br/><em>SUNSTONE</em></h1><div class="title-rule"><span></span> A TALE OF THREE SHARDS <span></span></div><button id="start-button" class="start-button"><span>BEGIN YOUR JOURNEY</span><b>→</b></button><div class="title-hint">PRESS ENTER TO START</div></div><div class="title-footer"><span>W A S D &nbsp; MOVE</span><span>SPACE &nbsp; DODGE</span><span>CLICK &nbsp; STRIKE</span></div></div>
+    <div id="pause-screen" class="screen modal-screen hidden"><div class="modal-card"><div class="overline">TAKE A BREATH</div><h2>PAUSED</h2><p>Your journey through Eldoria awaits.</p><button id="resume-button" class="start-button"><span>RETURN TO THE REALM</span><b>→</b></button><div class="pause-controls">WASD MOVE · SPACE DODGE · CLICK STRIKE · RIGHT-CLICK GUARD · TAB LOCK-ON</div></div></div>
+    <div id="gameover-screen" class="screen modal-screen hidden"><div class="modal-card defeat-card"><div class="overline">THE SHADOW GROWS</div><h2>FALLEN, GUARDIAN</h2><p>The Sunstone's light still waits to be reclaimed.</p><button id="retry-button" class="start-button"><span>RISE AGAIN</span><b>↻</b></button></div></div>
+    <div id="victory-screen" class="screen modal-screen hidden"><div class="modal-card victory-card"><div class="overline">THE LIGHT RETURNS</div><h2>ELDORIA<br/><em>REBORN</em></h2><p>With the Sunstone made whole, dawn spills across the realm. The shadow is gone, and the people of Eldoria begin to rebuild beneath a golden sky.</p><div class="credits-line">A GUARDIAN'S JOURNEY · A KINGDOM RESTORED</div><button id="again-button" class="start-button"><span>WALK THE REALM AGAIN</span><b>↻</b></button></div></div>
+    <div class="controls-hint hidden" id="controls-hint"><span>WASD <small>MOVE</small></span><span>SPACE <small>DODGE</small></span><span>CLICK <small>ATTACK</small></span><span>TAB <small>LOCK ON</small></span><span>ESC <small>PAUSE</small></span></div>
+    <div id="loading" class="loading"><span class="loading-sun">✦</span><span>AWAKENING THE REALM</span></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
