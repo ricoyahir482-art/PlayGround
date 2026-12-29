@@ -182,7 +182,10 @@ addEventListener('keyup',e=>{keys[e.code]=false;keys[e.key.toLowerCase()]=false;
 addEventListener('blur',()=>{for(const key in keys)keys[key]=false});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouse.x=e.clientX;mouse.y=e.clientY;let c=document.getElementById('crosshair');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)mouse.down=true});addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)mouse.down=false});addEventListener('blur',()=>mouse.down=false);addEventListener('contextmenu',e=>e.preventDefault());
 function endGame(){game=false;document.getElementById('final').textContent=player.kills+' kills • survived '+Math.floor(t)+' seconds';document.getElementById('gameover').style.display='flex'}
-document.getElementById('play').onclick=()=>{reset();game=true;document.getElementById('start').style.display='none'};document.getElementById('restart').onclick=()=>{reset();game=true;document.getElementById('gameover').style.display='none'};
+function startGame(){reset();game=true;last=performance.now();for(const key in keys)keys[key]=false;mouse.down=false;touchMove.active=false;touchShoot.shooting=false;document.getElementById('start').style.display='none';document.getElementById('gameover').style.display='none';canvas.focus?.()}
+const playButton=document.getElementById('play'),restartButton=document.getElementById('restart');
+playButton.addEventListener('click',startGame,{passive:true});
+restartButton.addEventListener('click',startGame,{passive:true});
 let touchMove={active:false,id:null,dx:0,dy:0},touchShoot={active:false,shooting:false,id:null};
 const stick=document.getElementById('stick'),dot=document.getElementById('stickDot'),shootBtn=document.getElementById('shootBtn');
 function touchPos(e,el){let r=el.getBoundingClientRect();return{x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2}}
