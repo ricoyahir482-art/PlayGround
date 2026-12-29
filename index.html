@@ -1,121 +1,230 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quiet Hours — Survival at Dusk</title>
-  <style>
-    : :root { --ink:#d5d0bd; --muted:#918e7e; --paper:#161815; --panel:#1d201b; --rust:#9a4f38; --green:#7f9475; --line:#34372f; }
-    *{box-sizing:border-box} body{margin:0;background:#10120f;color:var(--ink);font-family:"Courier New",monospace;overflow-x:hidden}
-    .grain{position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
-    .shell{width:min(1180px,calc(100% - 40px));margin:auto;padding:26px 0 40px}
-    header{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
-    h1{font-family:Georgia,serif;font-size:clamp(25px,4vw,44px);font-weight:normal;margin:0;letter-spacing:-1px}.kicker{color:var(--rust);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:5px}.day{color:var(--muted);font-size:12px}
-    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.65fr);gap:18px}
-    .scene{min-height:520px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(38,41,34,.58),rgba(20,22,19,.95));position:relative;padding:30px 34px;overflow:hidden}
-    .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,transparent 0 110px,rgba(13,15,13,.5) 250px),linear-gradient(90deg,rgba(139,72,47,.09),transparent 50%);pointer-events:none}
-    .scene>*{position:relative}.scene-num{color:var(--rust);font-size:11px;letter-spacing:2px}.scene h2{font-family:Georgia,serif;font-size:29px;margin:10px 0 18px;font-weight:normal}.scene p{font-size:14px;line-height:1.75;max-width:720px;color:#c4c0ad}.scene p strong{color:#ece4c9;font-weight:normal}
-    .mapline{margin-top:28px;height:46px;display:flex;align-items:center}.route{width:100%;height:1px;background:var(--line);position:relative}.route i{position:absolute;width:7px;height:7px;border:1px solid var(--green);background:var(--paper);top:-4px}.route i:first-child{left:8%}.route i:nth-child(2){left:52%}.route i:last-child{right:5%;border-color:var(--rust)}
-    .actions{margin-top:28px;display:grid;gap:8px}.action{border:1px solid var(--line);background:rgba(16,18,15,.72);color:var(--ink);font:13px "Courier New",monospace;text-align:left;padding:13px 14px;cursor:pointer;transition:.15s}.action:hover{border-color:#6c7564;background:#242821}.action:before{content:"›";color:var(--rust);margin-right:9px}.action b{float:right;color:var(--muted);font-size:10px;font-weight:normal;margin-top:2px}
-    aside{display:flex;flex-direction:column;gap:12px}.card{border:1px solid var(--line);background:var(--panel);padding:18px}.card h3{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--muted);margin:0 0 14px}.statrow{display:flex;justify-content:space-between;border-top:1px solid #30332c;padding:8px 0;font-size:12px}.statrow span:last-child{color:#b9b69f}.meter{height:3px;background:#30332c;margin-top:5px}.meter i{display:block;height:100%;background:var(--green);width:65%}.threat i{background:var(--rust)}
-    .inventory{display:grid;grid-template-columns:1fr 1fr;gap:6px}.item{padding:8px;border:1px solid #30332c;font-size:11px}.item em{display:block;color:var(--muted);font-style:normal;font-size:9px;margin-top:4px}
-    .log{height:112px;overflow:hidden;color:var(--muted);font-size:11px;line-height:1.6}.log div:first-child{color:#c7c2ad}
-    .modal{position:fixed;inset:0;background:rgba(8,9,8,.88);display:none;align-items:center;justify-content:center;z-index:5}.modal.open{display:flex}.modalbox{width:min(620px,calc(100% - 30px));border:1px solid var(--line);background:#1a1c18;padding:28px}.modalbox h2{font-family:Georgia,serif;font-weight:normal}.modalbox p{color:var(--muted);line-height:1.7}.modalbox textarea{width:100%;height:100px;background:#11130f;border:1px solid var(--line);color:var(--ink);padding:12px;font:13px "Courier New",monospace;resize:none}.modalbox button{margin-top:12px}.flash{animation:flash .45s}@keyframes flash{50%{box-shadow:inset 0 0 100px rgba(154,79,56,.25)}}
-    @media(max-width:800px){.shell{width:min(100% - 24px,1180px)}.layout{grid-template-columns:1fr}.scene{min-height:480px;padding:24px 20px}aside{display:grid;grid-template-columns:1fr 1fr}.logcard{grid-column:1/-1}}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiet Hours — Survival at Dusk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2310180f'/%3E%3C/svg%3E" />
+<style>
+  :root{--ink:#d5d0bd;--muted:#918e7e;--paper:#161815;--panel:#1d201b;--rust:#9a4f38;--green:#7f9475;--line:#34372f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#10120f;color:var(--ink);font-family:"Courier New",monospace;overflow-x:hidden}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+  .shell{width:min(900px,calc(100% - 32px));margin:auto;padding:26px 0 40px}
+  header{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  h1{font-family:Georgia,serif;font-size:clamp(25px,4vw,44px);font-weight:normal;margin:0;letter-spacing:-1px}
+  .kicker{color:var(--rust);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:5px}
+  .day{color:var(--muted);font-size:12px}
+  .sec{border:1px solid var(--line);background:var(--panel);margin-bottom:14px;padding:20px 24px}
+  .secnum{color:var(--rust);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+  .sec h2{font-family:Georgia,serif;font-size:26px;font-weight:normal;margin:0 0 14px}
+  .sec p{font-size:14px;line-height:1.75;max-width:760px;color:#c4c0ad;margin:8px 0}
+  .sec p strong{color:#ece4c9;font-weight:normal}
+  .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #30332c;padding:8px 0;font-size:12px}
+  .row span:first-child{color:var(--muted)}
+  .row span:last-child{text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{border:1px solid #30332c;padding:5px 9px;font-size:11px}
+  .chip b{display:block;color:#ece4c9;font-weight:normal}
+  .person{display:flex;gap:10px;align-items:baseline;border-top:1px solid #30332c;padding:8px 0}
+  .person .avatar{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#2a2e27;color:var(--green);font-weight:bold}
+  .person b{display:block;color:#ece4c9;font-weight:normal}
+  .person div{font-size:12px;color:var(--muted)}
+  .openprompt{font-size:15px;color:#ece4c9}
+  textarea{width:100%;min-height:64px;background:#11130f;border:1px solid var(--line);color:var(--ink);padding:12px;font:13px "Courier New",monospace;resize:vertical}
+  button.act{background:transparent;border:1px solid var(--rust);color:#e8d9d2;padding:10px 16px;font:13px "Courier New",monospace;cursor:pointer}
+  button.act:hover{background:rgba(154,79,56,.18)}
+  .hint{color:var(--muted);font-size:12px;margin-top:8px}
+</style>
 </head>
 <body>
-  <div class="grain"></div>
-  <main class="shell">
-    <header><div><div class="kicker">An urban survival record</div><h1>Quiet Hours</h1></div><div class="day" id="day">DAY 12 · 18:40</div></header>
-    <div class="layout">
-      <section class="scene" id="scene">
-        <div class="scene-num" id="sceneNum">TURN 01 / ZAPOPAN OUTSKIRTS</div>
-        <h2 id="title">Dusk in the hardware depot</h2>
-        <div id="copy"></div>
-        <div class="mapline"><div class="route"><i></i><i></i><i></i></div></div>
-        <div class="actions" id="actions"></div>
-      </section>
-      <aside>
-        <div class="card"><h3>Status ledger</h3><div class="statrow"><span>Time / weather</span><span id="time">18:40 · overcast</span></div><div class="statrow"><span>Location</span><span id="location">Rear loading bay</span></div><div class="statrow"><span>Health</span><span id="health">Stable</span></div><div class="statrow"><span>Fatigue</span><span id="fatigue">Moderate</span></div><div class="statrow"><span>Threat</span><span id="threat">Low–rising</span></div><div class="meter threat"><i id="threatMeter"></i></div></div>
-        <div class="card"><h3>Key inventory</h3><div class="inventory" id="inventory"></div></div>
-        <div class="card logcard"><h3>Field log</h3><div class="log" id="log"></div></div>
-      </aside>
+<div class="grain"></div>
+<main class="shell">
+  <header>
+    <div>
+      <div class="kicker">An urban survival record</div>
+      <h1>Quiet Hours</h1>
     </div>
-  </main>
-  <div class="modal" id="modal"><div class="modalbox"><div class="scene-num">CHOOSE YOUR COURSE</div><h2 id="modalTitle">What do you do?</h2><p id="modalText">Describe an action. The world will respond once.</p><textarea id="freeAction" placeholder="For example: I cover the radio, motion Mateo to the side alley, and listen for a count..."></textarea><button class="action" id="submitAction">Act</button></div></div>
-  <script>
-    const state={turn:1, time:'18:40', threat:32, fatigue:48, health:'Stable', radio:true, depotBack:false, location:'Rear loading bay', water:1.5, ammo:6, bandages:2, battery:68, inventory:[['Crowbar','1'],['9mm pistol','6 rounds'],['Water','1.5 L'],['Bandages','2'],['Headlamp','68%']],log:['The radio clicked once. It has stopped.','Mateo is watching the side alley.']};
-    const copy=document.getElementById('copy'), actions=document.getElementById('actions'), scene=document.getElementById('scene');
-    function render(){document.getElementById('sceneNum').textContent=`TURN ${String(state.turn).padStart(2,'0')} / ZAPOPAN OUTSKIRTS`;document.getElementById('day').textContent=`DAY 12 · ${state.time}`;document.getElementById('location').textContent=state.location;document.getElementById('health').textContent=state.health;document.getElementById('fatigue').textContent=state.fatigue>70?'Severe':state.fatigue>45?'Moderate':'Low';document.getElementById('threat').textContent=state.threat>70?'Severe':state.threat>45?'Elevated':state.threat>25?'Low–rising':'Low';document.getElementById('threatMeter').style.width=state.threat+'%';document.getElementById('inventory').innerHTML=state.inventory.map(i=>`<div class="item">${i[0]}<em>${i[1]}</em></div>`).join('');document.getElementById('log').innerHTML=state.log.slice(-4).map(l=>`<div>— ${l}</div>`).join('');}
-    function setStory(title,html,opts){document.getElementById('title').textContent=title;copy.innerHTML=html;actions.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='action';b.innerHTML=o.label+(o.risk?`<b>${o.risk}</b>`:'');b.onclick=()=>o.fn();actions.appendChild(b)});render()}
-    function addLog(s){state.log.push(s)}
-    function advance(){state.turn++;state.time=state.turn>3?'19:05':'18:'+String(40+state.turn*7).padStart(2,'0');state.fatigue=Math.min(100,state.fatigue+4)}
-    function opening(){setStory('Dusk in the hardware depot',`<p>The power has been dead for <strong>eleven days</strong>, and the afternoon heat is finally breaking into a damp, metallic breeze. Inside a shuttered hardware depot off a ring road, someone’s cheap wind-up radio clicked on for three seconds—static, a Spanish emergency loop cut mid-sentence, then dead air.</p><p>Outside the roller door, a shopping cart scrapes across asphalt. Two figures in faded work shirts pause where the streetlamp stays dark, heads tilted toward the tinny pop of the speaker. Mateo is already checking the latch on the side alley, bruised knuckle against the metal.</p>`,[
-      {label:'Cover the radio and take it to the side alley',risk:'QUIET',fn:()=>{state.radio=false;state.threat-=12;addLog('Radio muted. The figures in the street stopped listening.');advance();routeAlley()}},
-      {label:'Open the rear exit and leave while they are confused',risk:'MOVE',fn:()=>{state.location='Side alley';state.threat+=8;addLog('Used the rear alley before the street figures closed in.');advance();routeAlley()}},
-      {label:'Prise open the loading shutters for a way out',risk:'NOISE',fn:()=>{state.threat+=38;state.location='Loading bay mouth';addLog('The shutters shrieked. The street fell silent.');advance();routeShutters()}},
-      {label:'Give a free-form order',fn:()=>openModal('Describe what you do')}
-    ])}
-    function routeAlley(){setStory('The side alley',`<p>The alley is narrow enough to touch both walls. Rain gutters rattle in the wind. Mateo waits beside a dented green bin, pistol tucked inside his coat though he has not removed the safety.</p><p>At the far end, a pharmacy sign hums weakly. The building door is chained, but one small rear window is black and almost level with the ground. Behind you, the shopping cart wheels stop turning.</p>`,[
-      {label:'Approach the pharmacy window',risk:'HEALTH',fn:()=>routePharmacy()},
-      {label:'Send Mateo to watch the main street',risk:'GROUP',fn:()=>{state.threat+=6;addLog('Mateo took the street watch, reluctantly.');advance();routeMain()}},
-      {label:'Stay low and listen',risk:'PASS',fn:()=>{state.threat-=4;addLog('Heard one wet cough in the distance.');advance();routeAlley()}},
-      {label:'Give a free-form order',fn:()=>openModal('What is the exact move?')}
-    ])}
-    function routePharmacy(){setStory('The rear window',`<p>The pharmacy window has been painted over from inside. Broken glass rings the sill like old teeth. A woman’s red jacket hangs from a hook in the shop, untouched except for dust.</p><p>There may be antibiotics, water, or gauze beyond the counter. There may also be a body that has not learned to stay quiet.</p>`,[
-      {label:'Clear the sill and enter quietly',risk:'SLOW',fn:()=>{state.threat+=10;state.location='Pharmacy rear';addLog('Entered the pharmacy. The rear shelves are still undisturbed.');advance();routeInside()}},
-      {label:'Listen at the wall for movement',risk:'SAFE',fn:()=>{state.threat-=5;addLog('Two slow knocks came from the shop floor. No answer.');advance();routeWindow()}},
-      {label:'Leave for the clinic across the avenue',risk:'OUTDOORS',fn:()=>{state.threat+=20;state.location='Avenue edge';advance();routeStreet()}},
-      {label:'Give a free-form order',fn:()=>openModal('Search carefully: what do you do?')}
-    ])}
-    function routeWindow(){setStory('At the painted glass',`<p>You press the ear against the frame. The dead space of the pharmacy answers with a metal tap—slow, irregular. Mateo stays beside you, counting in whispers without knowing why.</p>`,[
-      {label:'Break in and move toward the taps',risk:'RISK',fn:()=>routeInside()},
-      {label:'Return to the alley',risk:'NOISE',fn:()=>routeAlley()},
-      {label:'Give a free-form order',fn:()=>openModal('Decide now')}
-    ])}
-    function routeInside(){setStory('Inside the pharmacy',`<p>The counter lamp is gone, leaving only a rectangle of gray sky over the shelves. One infected woman kneels between aisles. Her face is turned toward the back wall. The plastic ankle tag around her wrist is stamped 02:13 AM.</p><p>On the shelf behind her: gauze, a sealed bottle of oral solution, and a blue packet marked for fever.</p>`,[
-      {label:'Take the medicines and retreat',risk:'SCAVENGE',fn:()=>{state.threat+=8;state.inventory.push(['Oral solution','1 sealed bottle'],['Fever medicine','1 packet']);state.inventory=state.inventory.filter(i=>i[0]!=='Bandages');state.inventory.push(['Bandages','2']);addLog('Took fever medicine and oral solution; left the building silently.');advance();routeAlley()}},
-      {label:'Test whether she reacts to light',risk:'LIGHT',fn:()=>{state.threat+=25;state.battery-=8;addLog('Used the headlamp. She turned toward the beam.');advance();routeInside()}},
-      {label:'Move around her toward the storage door',risk:'CLOSE',fn:()=>{state.threat+=18;addLog('The storage door is marked for medical waste.');advance();routeStorage()}},
-      {label:'Give a free-form order',fn:()=>openModal('There is only one doorway')}
-    ])}
-    function routeStorage(){setStory('The locked storage room',`<p>The storage door has no handle on this side—only a magnetic card slot. The kneeling woman has stopped tapping and is listening to your breathing.</p><p>Mateo whispers: “We should go.” It is not a suggestion.</p>`,[
-      {label:'Use Mateo to hold the aisle',risk:'GROUP',fn:()=>{state.threat+=28;state.health='Bruised forearm';addLog('Mateo held the aisle. His arm was cut.');advance();routeAlley()}},
-      {label:'Cut across the rear counter and leave',risk:'FAST',fn:()=>{state.threat+=12;state.location='Rear alley';advance();routeAlley()}},
-      {label:'Give a free-form order',fn:()=>openModal('Your wound is not yet infected')}
-    ])}
-    function routeShutters(){setStory('The broken loading door',`<p>The shutter groans, inch by agonized inch. Outside, two figures have become four. The shopping cart lies on its side, wheels still.</p><p>One of them makes a sharp retching sound. It is answered from farther down the ring road.</p>`,[
-      {label:'Retreat through the side alley',risk:'ESCAPE',fn:()=>{state.location='Side alley';state.threat-=8;advance();routeAlley()}},
-      {label:'Fire the pistol once as a decoy',risk:'LOUD',fn:()=>{state.ammo--;state.threat+=55;addLog('One shot fired. It carried beyond the depot.');updateAmmo();advance();routeMain()}},
-      {label:'Give a free-form order',fn:()=>openModal('The metal is still vibrating')}
-    ])}
-    function routeMain(){setStory('The avenue',`<p>Weak light from a pharmacy sign cuts across the avenue. Dust and ash shift under the wheels of abandoned cars. Mateo is at the curb, looking up and down the street.</p><p>Something heavy turns a corner three blocks east. Boots scrape. Glass rolls across the asphalt.</p>`,[
-      {label:'Move toward the clinic before the crowd arrives',risk:'URGENT',fn:()=>{state.location='Clinic approach';state.threat+=18;advance();routeClinic()}},
-      {label:'Take shelter behind a stalled bus',risk:'HIDE',fn:()=>{state.threat-=6;advance();routeBus()}},
-      {label:'Give a free-form order',fn:()=>openModal('The avenue is narrowing')}
-    ])}
-    function routeBus(){setStory('Behind the bus',`<p>The bus windows are cracked but intact. Bodies in civilian clothes lie on the seats, some under dust sheets, others slumped where they fell.</p><p>Through the gap in the seats you can see movement in the clinic doorway. Mateo starts calculating which way to run.</p>`,[
-      {label:'Wait for the crowd to pass',risk:'TIME',fn:()=>{state.threat-=14;state.fatigue+=8;advance();routeClinic()}},
-      {label:'Cross the avenue toward the clinic',risk:'EXPOSED',fn:()=>{state.threat+=16;advance();routeClinic()}},
-      {label:'Give a free-form order',fn:()=>openModal('Do not assume the bus is empty')}
-    ])}
-    function routeStreet(){setStory('The avenue edge',`<p>The road is wider here and more exposed. A clinic sign flickers above the next block. The nearest infected hears a loose drainpipe and stops, its head cocked toward you.</p>`,[
-      {label:'Walk, do not run',risk:'STRESS',fn:()=>routeClinic()},
-      {label:'Break the pipe and climb a fence',risk:'NOISE',fn:()=>{state.threat+=32;advance();routeClinic()}},
-      {label:'Give a free-form order',fn:()=>openModal('One of you must decide')}
-    ])}
-    function routeClinic(){setStory('The clinic approach',`<p>The clinic doors are chained from the inside. Through the glass, weak amber light falls across a reception desk. A red cross has been sprayed over with a black circle.</p><p>Mateo looks at the chain, then at you. In the street behind, there is a new, uneven rhythm of feet.</p>`,[
-      {label:'Search for an unlocked service entrance',risk:'DELAY',fn:()=>ending('service')},
-      {label:'Use the crowbar on the chain',risk:'NOISE',fn:()=>ending('chain')},
-      {label:'Hide nearby and wait for movement',risk:'WATCH',fn:()=>ending('wait')},
-      {label:'Give a free-form order',fn:()=>openModal('The objective is close')}
-    ])}
-    function ending(type){const msgs={service:'You find the service door pushed open four inches. The dark inside smells of bleach and old blood. The clinic may hold supplies. It may also hold them with someone else.',chain:'The chain snaps louder than expected. Somewhere behind you, the first infected begins to run. You have no idea how many answers there are down the street.',wait:'You and Mateo pull behind a stone wall. The footsteps pass in the wrong direction, then stop. One small cough comes from the clinic door.'};setStory('Dusk becomes night',`<p>${msgs[type]}</p><p><strong>Turn ${state.turn}</strong> ends with the objective unresolved. Infected do not sleep, but the night will make every mistake harder to judge.</p>`,[{label:'Continue the night',risk:'NEW TURN',fn:()=>{advance();state.location=(type==='wait'?'Service wall':state.location);routeClinic()}},{label:'Restart from Turn 1',fn:()=>location.reload()}, {label:'Write another free-form action',fn:()=>openModal('The night is listening') }])}
-    function updateAmmo(){state.inventory.find(i=>i[0]==='9mm pistol')[1]=state.ammo+' rounds'}
-    function openModal(title){document.getElementById('modalTitle').textContent=title;document.getElementById('modal').classList.add('open');document.getElementById('freeAction').focus()}
-    document.getElementById('submitAction').onclick=()=>{const v=document.getElementById('freeAction').value.trim();if(!v)return;document.getElementById('modal').classList.remove('open');state.threat+=7;state.fatigue+=3;advance();addLog(v.length>58?v.slice(0,58)+'…':v);scene.classList.add('flash');setTimeout(()=>scene.classList.remove('flash'),500);routeMain()};
-    opening();
-  </script>
+    <div class="day" id="day">DAY 1 · 18:40</div>
+  </header>
+  <section>
+    <div class="sec" id="sceneSec">
+      <div class="secnum">1. SCENE</div>
+      <h2 id="title">Dusk in the hardware depot</h2>
+      <div id="copy"></div>
+      <div id="people"></div>
+    </div>
+    <div class="sec" id="ledgerSec">
+      <div class="secnum">2. STATUS LEDGER</div>
+      <div id="ledgerRows"></div>
+      <div class="hint">Key Inventory</div>
+      <div class="chips" id="inventoryBox"></div>
+    </div>
+    <div class="sec" id="openSec">
+      <div class="secnum">3. OPEN PROMPT</div>
+      <p class="openprompt" id="openText">What do you do?</p>
+      <textarea id="freeInput" placeholder="Describe one action, e.g.: I cover the radio and take it to the side alley..."></textarea>
+      <button class="act" id="submitFree">Act</button>
+      <div class="hint">Describe one action. I will respond with the next turn.</div>
+    </div>
+  </section>
+</main>
+<script>
+const state={
+  turn:1,
+  threat:32,
+  fatigue:48,
+  health:'Stable',
+  wounds:'None',
+  location:'Rear loading bay',
+  ammo:6,
+  battery:68,
+  bandages:2,
+  crowbar:1,
+  water:1.5,
+  found:[],
+  log:['The wind-up radio clicked on, then died. Static. A Spanish emergency loop cut mid-sentence.','Two figures in faded work shirts pause at the dark streetlamp, heads tilted toward the tinny pop of the speaker.']
+};
+let ci=0;
+const scenes=[
+function s1(){
+  setStory('Dusk in the hardware depot',
+`<p>The power has been dead for <strong>eleven days</strong>, and the afternoon heat is finally breaking into a damp, metallic breeze.</p>
+<p>Inside a shuttered hardware depot off a ring road, someone’s cheap wind-up radio clicked on for three seconds—static, a Spanish emergency loop cut mid-sentence, then dead air.</p>
+<p>Outside the roller door, a shopping cart scrapes across asphalt fifty yards down. Two figures in faded work shirts pause where the streetlamp stays dark, heads tilted toward the tinny pop of the speaker.</p>`,
+[ {n:'Mateo',d:'Bruised knuckle; checking the latch on the side alley door.'},
+  {n:'Two work-shirted figures',d:'Pausing at the dark streetlamp, listening.'} ]);
+},
+function s2(){
+  setStory('The side alley',
+`<p>The side alley is narrow enough to touch both walls. Rain gutters rattle in the wind. Mateo waits beside a dented green bin, pistol tucked inside his coat though he has not removed the safety.</p>
+<p>At the far end, a pharmacy sign hums weakly. The building door is chained, but one small rear window is black and almost level with the ground. Behind you, the shopping cart wheels stop turning.</p>`,
+[ {n:'Mateo',d:'By the dented bin, pistol in his coat.'},
+  {n:'A chained pharmacy door',d:'One small rear window is black and almost level with the ground.'} ]);
+},
+function s3(){
+  setStory('At the painted glass',
+`<p>You press the ear against the painted glass. The dead space of the pharmacy answers with a metal tap—slow, irregular.</p>
+<p>Mateo stays beside you, counting in whispers without knowing why.</p>`,
+[ {n:'Mateo',d:'Stays beside you, counting in whispers.'},
+  {n:'The metal tap',d:'Slow, irregular, from the shop floor.'} ]);
+},
+function s4(){
+  setStory('Inside the pharmacy',
+`<p>The counter lamp is gone, leaving only a rectangle of gray sky over the shelves. One infected woman kneels between aisles. Her face is turned toward the back wall. The plastic ankle tag around her wrist is stamped 02:13 AM.</p>
+<p>On the shelf behind her: gauze, a sealed bottle of oral solution, and a blue packet marked for fever.</p>`,
+[ {n:'Mateo',d:'At the counter, pistol holstered.'},
+  {n:'The kneeling woman',d:'Kneeling between aisles; ankle tag stamped 02:13 AM.'} ]);
+},
+function s5(){
+  setStory('The locked storage room',
+`<p>The storage door has no handle on this side—only a magnetic card slot. The kneeling woman has stopped tapping and is listening to your breathing.</p>`,
+[ {n:'The kneeling woman',d:'Stopped tapping; listening to your breathing.'} ]);
+},
+function s6(){
+  setStory('The broken loading door',
+`<p>The shutter groans, inch by agonized inch. Outside, two figures have become four. The shopping cart lies on its side, wheels still.</p>
+<p>One of them makes a sharp retching sound. It is answered from farther down the ring road.</p>`,
+[ {n:'Four street figures',d:'At the dark streetlamp, one retching.'} ]);
+},
+function s7(){
+  setStory('The avenue',
+`<p>Weak light from a pharmacy sign cuts across the avenue. Dust and ash shift under the wheels of abandoned cars. Something heavy turns a corner three blocks east. Boots scrape. Glass rolls across the asphalt.</p>`,
+[ {n:'A stalled bus',d:'Windows cracked but intact.'},
+  {n:'A flickering clinic sign',d:'Weak amber light above the next block.'} ]);
+},
+function s8(){
+  setStory('Behind the bus',
+`<p>The bus windows are cracked but intact. Bodies in civilian clothes lie on the seats, some under dust sheets, others slumped where they fell.</p>
+<p>Through the gap in the seats you can see movement in the clinic doorway.</p>`,
+[ {n:'Bodies in the bus',d:'Slumped or under dust sheets.'},
+  {n:'Movement in the clinic doorway',d:'A figure at the chained door.'} ]);
+},
+function s9(){
+  setStory('The clinic approach',
+`<p>The clinic doors are chained from the inside. Through the glass, weak amber light falls across a reception desk. A red cross has been sprayed over with a black circle.</p>
+<p>Mateo looks at the chain, then at you. In the street behind, there is a new, uneven rhythm of feet.</p>`,
+[ {n:'Mateo',d:'Looks at the chain, then at you.'},
+  {n:'The chained clinic door',d:'Chained from the inside.'} ]);
+},
+function s10(){
+  setStory('Dusk becomes night',
+`<p>The night swallows the avenue. You and Mateo pull behind a stone wall near the clinic.</p>
+<p>The footsteps pass in the wrong direction, then stop. One small cough comes from the clinic door.</p>`,
+[ {n:'A cough from the clinic door',d:'One small cough, from the dark.'} ]);
+}
+];
+function timeStr(){
+  var t=18*60+40+(state.turn-1)*7;
+  var h=Math.floor(t/60), m=t%60;
+  return h+':'+String(m).padStart(2,'0');
+}
+function advance(){
+  state.turn=state.turn+1;
+  state.fatigue=Math.min(100,state.fatigue+4);
+  state.threat=Math.min(100,Math.max(5,state.threat+2));
+}
+function buildInventory(){
+  var items=[['Crowbar',String(state.crowbar)],['9mm pistol',state.ammo+' rounds'],['Water',String(state.water)+' L'],['Bandages',String(state.bandages)],['Headlamp',String(state.battery)+'%']];
+  for(var i=0;i<state.found.length;i++){ items.push(state.found[i]); }
+  return items;
+}
+function render(){
+  document.getElementById('day').textContent='DAY '+Math.ceil(state.turn/5)+' · '+timeStr();
+  var rows=[];
+  rows.push(['Time / Weather', timeStr()+' · overcast, cooling breeze']);
+  rows.push(['Location', state.location]);
+  rows.push(['Health / Fatigue / Wounds', state.health+' · '+state.fatigue+' fatigue · '+state.wounds]);
+  rows.push(['Key Inventory', buildInventory().map(function(i){return i[0]+' ['+i[1]+']';}).join(' | ')]);
+  rows.push(['Threat Level', Math.round(state.threat)+'%']);
+  var htmlRows='';
+  for(var i=0;i<rows.length;i++){ htmlRows+='<div class="row"><span>'+rows[i][0]+'</span><span>'+rows[i][1]+'</span></div>'; }
+  document.getElementById('ledgerRows').innerHTML=htmlRows;
+  var inv=buildInventory().map(function(i){return '<div class="chip"><b>'+i[0]+'</b><span>'+i[1]+'</span></div>';}).join('');
+  document.getElementById('inventoryBox').innerHTML=inv;
+  document.getElementById('openText').textContent='What do you do?';
+}
+function setStory(title, copyHtml, people){
+  document.getElementById('title').textContent=title;
+  document.getElementById('copy').innerHTML=copyHtml;
+  var phtml='';
+  for(var i=0;i<people.length;i++){
+    phtml+='<div class="person"><span class="avatar">'+people[i].n.charAt(0)+'</span><div><b>'+people[i].n+'</b><div>'+people[i].d+'</div></div>';
+  }
+  document.getElementById('people').innerHTML=phtml;
+  render();
+}
+function nextScene(){
+  ci=(ci+1)%scenes.length;
+  scenes[ci]();
+}
+function handleAction(t){
+  t=(t||'').toLowerCase();
+  if(t.indexOf('radio')>=0){ state.threat=Math.max(5,state.threat-10); state.log.push('You muted the radio. The figures stop listening.'); }
+  if(t.indexOf('shutter')>=0||t.indexOf('pry')>=0||t.indexOf('loading')>=0){ state.threat=Math.min(100,state.threat+38); state.log.push('The shutters shriek. The street falls silent.'); }
+  if(t.indexOf('shot')>=0||t.indexOf('fire')>=0||t.indexOf('gun')>=0){ if(state.ammo>0){state.ammo=state.ammo-1; state.log.push('One shot cracked. The street answers.');} state.threat=Math.min(100,state.threat+55); }
+  if(t.indexOf('light')>=0||t.indexOf('headlamp')>=0){ state.battery=Math.max(0,state.battery-8); state.threat=Math.min(100,state.threat+25); state.log.push('The beam swept. Someone turned toward the light.'); }
+  if(t.indexOf('alley')>=0||t.indexOf('side')>=0){ state.location='Side alley'; }
+  if(t.indexOf('pharmacy')>=0||t.indexOf('window')>=0){ state.location='Pharmacy rear'; }
+  if(t.indexOf('medicine')>=0||t.indexOf('gauze')>=0||t.indexOf('fever')>=0){
+    if(state.found.indexOf(['Oral solution','1 sealed bottle'])<0){ state.found.push(['Oral solution','1 sealed bottle']); }
+    if(state.found.indexOf(['Fever medicine','1 packet'])<0){ state.found.push(['Fever medicine','1 packet']); }
+    state.log.push('You found medicines.');
+  }
+  if(t.indexOf('bandage')>=0||t.indexOf('wound')>=0){ state.bandages=state.bandages+1; state.wounds='Minor'; state.log.push('You bound a wound.'); }
+  if(t.indexOf('stay')>=0||t.indexOf('hide')>=0||t.indexOf('listen')>=0){ state.threat=Math.max(5,state.threat-5); }
+  else if(t.length>0 && !/radio|shutter|pry|loading|shot|fire|gun|light|headlamp|medicine|gauze|fever|bandage|wound|alley|side|pharmacy|window/.test(t)){ state.threat=Math.min(100,state.threat+4); state.fatigue=Math.min(100,state.fatigue+3); state.log.push('You waited, listened, and made do. The night presses closer.'); }
+}
+document.getElementById('submitFree').onclick=function(){
+  var v=document.getElementById('freeInput').value.trim();
+  if(!v){return;}
+  handleAction(v);
+  state.log.push('Action: '+(v.length>70?v.slice(0,70):v));
+  render();
+  advance();
+  nextScene();
+};
+scenes[0]();
+</script>
 </body>
 </html>
