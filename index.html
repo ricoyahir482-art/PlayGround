@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Lootbound</title>
   <style>
-    :html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171b18;font-family:Inter,system-ui,sans-serif;touch-action:none}
-    canvas{display:block;width:100%;height:100%;cursor:crosshair}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#171b18;font-family:Inter,system-ui,sans-serif;touch-action:none}
+    body{position:fixed;inset:0}
+    canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100dvh;cursor:crosshair;touch-action:none}
     #hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 3px #000}
     #health{position:absolute;left:20px;bottom:20px;width:210px;height:24px;border:3px solid #182019;border-radius:8px;background:#242d27;overflow:hidden}
     #hpFill{height:100%;width:100%;background:linear-gradient(90deg,#64b94b,#91dc62);transition:width .12s}
@@ -20,6 +22,7 @@
     #crosshair:after{height:6px;width:2px;left:8px;top:6px}
     #start,#gameover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(18,24,19,.78);color:white;text-align:center;pointer-events:auto;z-index:5}
     #gameover{display:none}
+    #start{min-height:100vh;min-height:100dvh;padding:24px}
     h1{font-size:64px;line-height:.9;margin:0 0 12px;text-shadow:0 5px 0 #25351f}
     .sub{color:#dce6d3;margin:0 0 24px}
     button{border:0;border-bottom:5px solid #5d7929;border-radius:12px;background:#91c44e;color:#172014;padding:14px 28px;font-size:18px;font-weight:900;cursor:pointer}
@@ -38,13 +41,13 @@
     <div id="zone">Safe Zone 0</div><div id="kills">0 Kills</div>
     <div id="crosshair"></div>
   </div>
-  <div id="start"><h1>LOOTBOUND</h1><p class="sub">Outlive the storm. Gear up. Stay in the zone.</p><button id="play">DROP IN</button></div>
+  <div id="start"><h1>LOOTBOUND</h1><p class="sub">Outlive the storm. Gear up. Stay in the zone.</p><p class="sub">Move with WASD or arrow keys · Aim with mouse · Hold click or Space to shoot</p><button id="play">DROP IN</button></div>
   <div id="gameover"><h1>ELIMINATED</h1><p id="final" class="sub"></p><button id="restart">TRY AGAIN</button></div>
   <div id="mobile"><div id="stick"><div id="stickDot"></div></div><div id="shootBtn"></div></div>
 <script>
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 let W,H,game=false,paused=false,last=0,t=0,shake=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=visualViewport?.width||document.documentElement.clientWidth||innerWidth;H=visualViewport?.height||document.documentElement.clientHeight||innerHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);addEventListener('orientationchange',resize);visualViewport?.addEventListener('resize',resize);resize();
 const mouse={x:W/2,y:H/2,down:false};
 let player,bullets=[],enemies=[],loot=[],props=[],particles=[],camera={x:0,y:0};
 const cityBlocks=[
@@ -142,24 +145,24 @@ function drawProp(p){let s=worldToScreen(p.x,p.y);ctx.save();ctx.translate(s.x,s
  }else if(p.type==='barrier'){ctx.fillStyle='#d4b85e';ctx.strokeStyle='#47483e';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-35,-12,70,24,5);ctx.fill();ctx.stroke();ctx.fillStyle='#b95d49';ctx.fillRect(-28,-12,12,24);ctx.fillRect(16,-12,12,24)
  }else if(p.type==='crate'||p.type==='bunker'){ctx.fillStyle=p.type==='bunker'?'#68705f':'#a86f3f';ctx.strokeStyle='#483827';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-p.r,-p.r*.8,p.r*2,p.r*1.6,6);ctx.fill();ctx.stroke();ctx.strokeStyle=p.type==='bunker'?'#454d40':'#70492d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-p.r,-p.r*.8);ctx.lineTo(p.r,p.r*.8);ctx.moveTo(p.r,-p.r*.8);ctx.lineTo(-p.r,p.r*.8);ctx.stroke()}else if(p.type==='barrel'){ctx.fillStyle='#b94d43';ctx.strokeStyle='#4a302b';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,0,p.r*.72,p.r*.88,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#d77a55';ctx.fillRect(-p.r*.55,-p.r*.15,p.r*1.1,p.r*.3)}else if(p.type==='bush'){ctx.fillStyle='#66884a';ctx.strokeStyle='#3e552f';ctx.lineWidth=3;for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(Math.cos(i*2.1)*p.r*.45,Math.sin(i*1.7)*p.r*.4,p.r*.55,0,Math.PI*2);ctx.fill();ctx.stroke()}}else{ctx.fillStyle='#73766d';ctx.strokeStyle='#41443f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-p.r*.8,p.r*.5);ctx.quadraticCurveTo(-p.r,-p.r*.5,-p.r*.2,-p.r*.8);ctx.quadraticCurveTo(p.r*.7,-p.r*.7,p.r*.8,p.r*.2);ctx.quadraticCurveTo(p.r*.5,p.r*.8,-p.r*.8,p.r*.5);ctx.fill();ctx.stroke()}ctx.restore();}
 function updateHUD(){document.getElementById('hpFill').style.width=Math.max(0,player.hp/player.maxhp*100)+'%';document.getElementById('ammo').textContent=player.ammo+' / '+player.reserve;document.getElementById('weaponName').textContent=player.weapon;document.getElementById('kills').textContent=player.kills+' Kills'}
-function shoot(){let w=weapons[player.weapon];if(player.fire>0||player.ammo<=0)return;player.fire=w.rate;player.ammo--;let pellets=w.pellets||1;for(let i=0;i<pellets;i++){let a=player.angle+rand(-w.spread,w.spread);bullets.push({x:player.x+Math.cos(a)*25,y:player.y+Math.sin(a)*25,vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,life:w.range/w.speed,damage:w.damage,color:w.color,owner:'player'})}updateHUD();shake=3}
+function shoot(){let w=weapons[player.weapon];if(player.fire>0||player.ammo<=0)return;player.fire=w.rate;player.ammo--;let pellets=w.pellets||1;for(let i=0;i<pellets;i++){let a=player.angle+rand(-w.spread,w.spread);let muzzleX=player.x+Math.cos(a)*42,muzzleY=player.y+Math.sin(a)*42;bullets.push({x:muzzleX,y:muzzleY,vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,life:w.range/w.speed,damage:w.damage,color:w.color,owner:'player'});if(i===0)burst(muzzleX,muzzleY,'#ffd477',3)}updateHUD();shake=3}
 function pickup(l){if(l.type==='medkit'||l.type==='bandage'||l.type==='soda'||l.type==='pills'){player.hp=Math.min(player.maxhp,player.hp+(l.type==='medkit'?35:l.type==='pills'?18:15))}else if(l.type==='ammo'){player.reserve+=30}else if(weapons[l.type]){player.weapon=l.type;player.ammo=weapons[l.type].mag;player.reserve+=Math.ceil(weapons[l.type].mag*1.5)}else if(l.type==='scope'){player.weapon=player.weapon==='Pistol'?'Rifle':player.weapon}loot.splice(loot.indexOf(l),1);updateHUD();}
 function burst(x,y,c,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-150,150),vy:rand(-150,150),life:rand(.2,.55),c})}
 function update(dt){if(!game)return;t+=dt;if(player.fire>0)player.fire-=dt;if(player.inv>0)player.inv-=dt;
- let dx=mouse.x-(W/2),dy=mouse.y-(H/2);
+ const playerScreen=worldToScreen(player.x,player.y);let dx=mouse.x-playerScreen.x,dy=mouse.y-playerScreen.y;
  if(touchMove.active){dx=touchMove.dx;dy=touchMove.dy}
  player.angle=Math.atan2(dy,dx);
  let mx=0,my=0;
- if(keys.KeyW||keys.ArrowUp)my-=1;
- if(keys.KeyS||keys.ArrowDown)my+=1;
- if(keys.KeyA||keys.ArrowLeft)mx-=1;
- if(keys.KeyD||keys.ArrowRight)mx+=1;
+ if(keys.KeyW||keys.ArrowUp||keys.w)my-=1;
+ if(keys.KeyS||keys.ArrowDown||keys.s)my+=1;
+ if(keys.KeyA||keys.ArrowLeft||keys.a)mx-=1;
+ if(keys.KeyD||keys.ArrowRight||keys.d)mx+=1;
  if(touchMove.active){mx=touchMove.dx/36;my=touchMove.dy/36}
  let ml=Math.hypot(mx,my);
  player.moving=ml>.08;
  if(ml>1){mx/=ml;my/=ml}
  if(ml>0){player.x+=mx*player.speed*dt;player.y+=my*player.speed*dt}
- if(mouse.down||touchShoot.shooting)shoot();
+ if(mouse.down||touchShoot.shooting||keys.Space)shoot();
  for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(b.life<=0){bullets.splice(i,1);continue}if(b.owner==='player'){for(let j=enemies.length-1;j>=0;j--){let e=enemies[j];if(dist(b,e)<e.r+5){e.hp-=b.damage;e.hit=.12;burst(b.x,b.y,'#efaa78',4);bullets.splice(i,1);if(e.hp<=0){burst(e.x,e.y,'#c85e53',12);player.kills++;enemies.splice(j,1);if(Math.random()<.18)loot.push({x:e.x,y:e.y,type:['medkit','ammo','bandage','Shotgun','Rifle'][Math.floor(Math.random()*5)],r:15,bob:rand(0,6)});if(enemies.length<10&&Math.random()<.55)setTimeout(spawnEnemy,800);updateHUD()}break}}}
  }
  for(let e of enemies){let a=Math.atan2(player.y-e.y,player.x-e.x);e.angle=a;let d=dist(e,player);if(d>35)e.x+=Math.cos(a)*e.speed*dt,e.y+=Math.sin(a)*e.speed*dt;if(d<e.r+player.r&&player.inv<=0){player.hp-=12;player.inv=.7;burst(player.x,player.y,'#e4a46b',6);shake=8;updateHUD();if(player.hp<=0)endGame()}
@@ -172,8 +175,12 @@ function update(dt){if(!game)return;t+=dt;if(player.fire>0)player.fire-=dt;if(pl
 function render(){ctx.save();ctx.translate(rand(-shake,shake),rand(-shake,shake));drawGround();for(let p of props)drawProp(p);for(let l of loot)drawLoot(l);for(let b of bullets){let s=worldToScreen(b.x,b.y);ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill()}for(let e of enemies)drawEnemy(e);drawPlayer();for(let p of particles){let s=worldToScreen(p.x,p.y);ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(s.x,s.y,4,0,7);ctx.fill()}ctx.globalAlpha=1;ctx.restore();
 }
 function loop(now){let dt=Math.min(.033,(now-last)/1000||0);last=now;update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-const keys={};addEventListener('keydown',e=>keys[e.code]=true);addEventListener('keyup',e=>keys[e.code]=false);
-canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;let c=document.getElementById('crosshair');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});addEventListener('mousedown',()=>mouse.down=true);addEventListener('mouseup',()=>mouse.down=false);addEventListener('contextmenu',e=>e.prevented);
+const keys={};
+const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(movementCodes.has(e.code)){keys[e.code]=true;keys[key]=true;if(game)e.preventDefault()}if(e.code==='Space'){keys.Space=true;if(game)e.preventDefault()}},{capture:true});
+addEventListener('keyup',e=>{keys[e.code]=false;keys[e.key.toLowerCase()]=false;if(e.code==='Space')keys.Space=false},{capture:true});
+addEventListener('blur',()=>{for(const key in keys)keys[key]=false});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouse.x=e.clientX;mouse.y=e.clientY;let c=document.getElementById('crosshair');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)mouse.down=true});addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)mouse.down=false});addEventListener('blur',()=>mouse.down=false);addEventListener('contextmenu',e=>e.preventDefault());
 function endGame(){game=false;document.getElementById('final').textContent=player.kills+' kills • survived '+Math.floor(t)+' seconds';document.getElementById('gameover').style.display='flex'}
 document.getElementById('play').onclick=()=>{reset();game=true;document.getElementById('start').style.display='none'};document.getElementById('restart').onclick=()=>{reset();game=true;document.getElementById('gameover').style.display='none'};
 let touchMove={active:false,id:null,dx:0,dy:0},touchShoot={active:false,shooting:false,id:null};
